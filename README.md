@@ -69,6 +69,6 @@ flowchart LR
 
 ## Team
 
-Built by maxfuligni, alecsabia, Sam Zola, naiaechevarria, Senator09, Alhagie Jaiteh and Aakash Jariwala. The original repo is [Petes-Parking/Petes-Parking](https://github.com/Petes-Parking/Petes-Parking).
+Built by Max Fuligni, Alec Sabia, Sam Zola, Naia Echevarria, Alhagie Jaiteh and Aakash Jariwala. The original repo is [Petes-Parking/Petes-Parking](https://github.com/Petes-Parking/Petes-Parking).
 
 I built the sidebar and the dark mode across the app, redid the profile page, and styled the leaderboard, parking list, history and report pages. I also worked on Parking Pals: friend requests, friend profiles and removing friends.
