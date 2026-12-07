@@ -46,7 +46,7 @@ Needs Java 11 or newer (tested on 17). Demo mode runs on an in-memory H2 databas
 
 Open http://localhost:8082/PeteParkingMgt and log in as `driver@example.com` / `demo123`, or `admin@example.com` / `demo123` for the admin pages. The demo data resets every time the app starts.
 
-To use MySQL, run without the `demo` profile. The connection settings are in `src/main/resources/application.properties`, and `data_entry.txt` has SQL that loads the campus lots.
+To use MySQL, run without the `demo` profile. It connects to `petesparkingdb` on `localhost:3306` as `DB_USERNAME` (default `root`) with `DB_PASSWORD`, both read from the environment, and `data_entry.txt` has SQL that loads the campus lots.
 
 ## How it works
 
