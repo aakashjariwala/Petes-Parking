@@ -1,16 +1,3 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: maxfuligni
-  Date: 2/27/23
-  Time: 11:17 PM
-
-
-  Just a warning, I have used inline CSS for the entire document. Linking it with <link> proves
-  to be ineffective, as it essentially only links with the link reference in layout.jsp
-  When figured out, I will refactor this, but for now, this is what it has to be.
-  I do not think there are any practical issues from doing this besides for readability, but
-  in terms of technical correctness, it is all there. - Max
---%>
 <%@page import="java.text.DateFormat"%>
 <%@taglib uri="http://www.springframework.org/tags/form" prefix="sf"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
@@ -20,32 +7,33 @@
 
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!doctype html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>register-page</title>
-    <link href="../../resources/css/register-box.css" rel="stylesheet" type="text/css">
-</head>
-<style type="text/css">
-    <%@include file="/WEB-INF/css/register-box.css"%>
-    body {
-        background-image: url(https://photos.smugmug.com/photos/i-Z5PSS6Q/0/L/i-Z5PSS6Q-L.jpg);
-        background-size: cover;
-        background-repeat: no-repeat;
+    <div class="legacy-page">
+<%--
+  Created by IntelliJ IDEA.
+  User: maxfuligni
+  Date: 2/27/23
+  Time: 11:17 PM
 
 
-    }
-</style>
+  Just a warning, I have used inline CSS for the entire document. Linking it with  proves
+  to be ineffective, as it essentially only links with the link reference in layout.jsp
+  When figured out, I will refactor this, but for now, this is what it has to be.
+  I do not think there are any practical issues from doing this besides for readability, but
+  in terms of technical correctness, it is all there. - Max
+--%>
 
-<body>
+
+
+
+
+
 <div id = "register-box">
 
     <c:if test="${not empty error}">
         <div class="alert alert-danger">
             <ul>
                 <c:forEach items="${error}" var="error">
-                    <li style="font-size: 20px; color: red">${error}</li>
+                    <li>${error}</li>
                 </c:forEach>
             </ul>
         </div>
@@ -55,7 +43,7 @@
     <div class="alert alert-danger">
         <ul>
             <c:forEach items="${success}" var="error">
-                <li style="font-size: 20px; color: limegreen">${success}</li>
+                <li>${success}</li>
             </c:forEach>
         </ul>
     </div>
@@ -64,12 +52,12 @@
         <div class="alert alert-danger">
             <ul>
                 <c:forEach items="${success2}" var="error">
-                    <li style="font-size: 20px; color: limegreen">${success2}</li>
+                    <li>${success2}</li>
                 </c:forEach>
             </ul>
         </div>
     </c:if>
-    <img id = "logo" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/Petes-Parking-logo.png"  alt=""/>
+    <img id = "logo" src="${pageContext.request.contextPath}/resources/image/Petes-Parking-logo.png"  alt=""/>
     <div id ="register-input-box">
         <h2>Register</h2>
         <form method = "post" action="${pageContext.request.contextPath}/addUser">
@@ -90,7 +78,7 @@
             </s:bind>
 
 
-            <div style="float: right; margin-top: -175px; margin-right: 200px">
+            <div>
                 <s:bind path="firstName">
                     <label for="firstName">First name: </label><br>
                     <sf:input class="text-field" id="firstName" type="text" placeholder="First name" name="firstName"  path="firstName"/><br><br>
@@ -122,12 +110,12 @@
             </div>
             <label for="start">Enter Birthday</label>
             <br>
-            <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
+            <font color="red"><sf:errors path="${status.expression}" /></font>
 
-            <sf:input style="margin-left: 250px" type="date" id="start" name="dob" path="dob"/> <br> <br>
+            <sf:input type="date" id="start" name="dob" path="dob"/> <br> <br>
             </s:bind>
 
-            <div style="margin-left: 150px" id="gender-radio">
+            <div id="gender-radio">
 
                 <p>Gender: </p>
                 <s:bind path="gender">
@@ -156,7 +144,7 @@
             </div>
 
 
-            <div style="margin-left: 250px">
+            <div>
                 <input type="checkbox" id="referralCheckbox" onclick="toggleReferralCode()">
                 <label for="referralCheckbox">I have a referral code</label>
                 <div id="referralInput" style="display: none;">
@@ -182,9 +170,9 @@
 
 
 
-            <input style="margin-left: 250px; margin-top: 15px;" id = "register-button" type="submit" value="Register">
+            <input id = "register-button" type="submit" value="Register">
             <a href="/PeteParkingMgt/home">
-                <input  style="margin-left: 125px" id = "go-back-button" type="button" value="Back to Login">
+                <input id = "go-back-button" type="button" value="Back to Login">
             </a>
 
 
@@ -192,6 +180,4 @@
     </div>
 
 </div>
-
-</body>
-</html>
+</div>

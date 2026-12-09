@@ -1,47 +1,29 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="sf"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://java.sun.com/jstl/core_rt" prefix="crt"%>
-<%@taglib uri="http://www.springframework.org/tags" prefix="s"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>Payment List</title>
-</head>
-<body>
-
-<div class="container bg-image bgimage">
-
-<h2 style="padding: 30px">Payment List</h2>
-<%@include file="businessMessage.jsp" %>
-<table class="table bg-light text-dark">
-  <thead>
-    <tr>
-      <th scope="col">Card no</th>
-      <th scope="col">Name on Card</th>
-      <th scope="col">Expire</th>
-      <th scope="col">Price</th>
-  
-    </tr>
-  </thead>
-  <tbody>
-  
-  <c:forEach items="${list}" var="li" varStatus="u">
-    <tr>     
-      <td>${li.cardNumber}</td>
-      <td>${li.nameOnCard}</td>
-      <td>${li.expireDate}</td>
-      <td>${li.totalPrice}</td>
-    </tr>
-   </c:forEach>
-  </tbody>
-</table>
-	      <form action="${pageContext.request.contextPath}/main" method="get">
-	        <input type="hidden" name="id" value="${li.id}">
-	        <button type="submit" class="btn btn-outline-primary">Back</button>
-	      </form>
+<%@taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
+<div class="page-head">
+	<h1>Payments</h1>
+	<p>What you've paid for parking.</p>
 </div>
-</body>
-</html>
+<%@include file="businessMessage.jsp" %>
+<c:choose>
+<c:when test="${empty list}"><div class="pp-empty">No payments yet. Paid bookings show up here.</div></c:when>
+<c:otherwise>
+<div class="table-wrap">
+<table class="table">
+	<thead><tr><th>Card</th><th>Name on card</th><th>Expires</th><th class="text-end">Amount</th></tr></thead>
+	<tbody>
+	<c:forEach items="${list}" var="li">
+		<c:set var="cardLen" value="${fn:length(li.cardNumber)}" />
+		<tr>
+			<%-- Only the last four digits. This page used to print the whole card number. --%>
+			<td><i class="bi bi-credit-card me-2 pp-muted"></i>&bull;&bull;&bull;&bull; ${cardLen > 4 ? fn:substring(li.cardNumber, cardLen - 4, cardLen) : li.cardNumber}</td>
+			<td>${li.nameOnCard}</td>
+			<td>${li.expireDate}</td>
+			<td class="text-end fw-semibold">&#36;${li.totalPrice}</td>
+		</tr>
+	</c:forEach>
+	</tbody>
+</table>
+</div>
+</c:otherwise>
+</c:choose>

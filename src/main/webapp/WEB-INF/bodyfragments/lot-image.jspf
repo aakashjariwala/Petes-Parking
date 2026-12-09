@@ -1,0 +1,10 @@
+<%-- Sets lotImage to the photo for the lot named in lotName. --%>
+<c:choose>
+	<c:when test="${fn:containsIgnoreCase(lotName, 'corec')}"><c:set var="lotImage" value="corec-lot.png"/></c:when>
+	<c:when test="${fn:containsIgnoreCase(lotName, 'mccutcheon')}"><c:set var="lotImage" value="mccutcheon-lot.png"/></c:when>
+	<c:when test="${fn:containsIgnoreCase(lotName, 'university')}"><c:set var="lotImage" value="univ-lot.png"/></c:when>
+	<c:when test="${fn:containsIgnoreCase(lotName, 'ross')}"><c:set var="lotImage" value="rossade-lot.png"/></c:when>
+	<c:when test="${fn:containsIgnoreCase(lotName, 'northwestern')}"><c:set var="lotImage" value="nw-lot.png"/></c:when>
+	<c:when test="${fn:containsIgnoreCase(lotName, 'grant')}"><c:set var="lotImage" value="grant-lot.png"/></c:when>
+	<c:otherwise><c:set var="lotImage" value=""/></c:otherwise>
+</c:choose>

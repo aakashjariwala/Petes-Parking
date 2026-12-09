@@ -21,28 +21,28 @@ public class BookingForm extends BaseDTO {
 	@NotEmpty(message = "Last name is required")
 	private String lastName;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Email is required")
 	private String email;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Phone number is required")
 	private String phoneNumber;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Pick a lot")
 	private String parkingName;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Pick a slot")
 	private String slotId;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Pick a start date")
 	private String fromBookingDate;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Pick an end date")
 	private String toBookingDate;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Pick a start time")
 	private String fromTime;
 	
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "Pick an end time")
 	private String toTime;
 	
 	private String userId;

@@ -230,7 +230,7 @@ public class AdminCtl {
         model.addAttribute("report", expReport);
 
         byte[] imageData = expReport.getImageData();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("reportImage", base64Image);
 
 
@@ -261,7 +261,7 @@ public class AdminCtl {
         model.addAttribute("report", poorParkReport);
 
         byte[] imageData = poorParkReport.getImageData();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("reportImage", base64Image);
 
         return "adminReviewPoorParkDetailed";

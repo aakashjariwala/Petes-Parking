@@ -1,135 +1,77 @@
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="sf"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://java.sun.com/jstl/core_rt" prefix="crt"%>
-<%@taglib uri="http://www.springframework.org/tags" prefix="s"%>
-<link rel="stylesheet"
-	href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
-	integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
-	crossorigin="anonymous">
-<%--<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"--%>
-<%--	integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"--%>
-<%--	crossorigin="anonymous"></script>--%>
-<%--<script--%>
-<%--	src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"--%>
-<%--	integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"--%>
-<%--	crossorigin="anonymous"></script>--%>
-<%--<script--%>
-<%--	src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"--%>
-<%--	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"--%>
-<%--	crossorigin="anonymous"></script>--%>
-
-<nav class="navbar navbar-expand-lg navbar-light" style="background-color: #ddceac; font-family: Verdana, Helvetica, sans-serif;">
-	<div class="container-fluid">
-		<a class="navbar-brand" href="#"></a>
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-			data-bs-target="#navbarNav" aria-controls="navbarNav"
-			aria-expanded="false" aria-label="Toggle navigation">
+<%@taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="path" value="${requestScope['javax.servlet.forward.servlet_path']}" />
+<nav class="app-nav navbar navbar-expand-lg" data-bs-theme="dark">
+	<div class="container-xl">
+		<a class="navbar-brand app-brand" href="${ctx}/${sessionScope.user.userRole == 'Admin' ? 'adminview' : 'main'}">
+			<img src="${ctx}/resources/image/pp-mark.svg" alt="" width="28" height="28"> Pete's Parking
+		</a>
+		<c:if test="${sessionScope.user != null}">
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false" aria-label="Menu">
 			<span class="navbar-toggler-icon"></span>
 		</button>
-		<div class="collapse navbar-collapse" id="navbarNav">
-			<div class="float-left">
-				<ul class="navbar-nav">
-					<li class="nav-item"><a class="nav-link active"
-						aria-current="page"
-						href="${pageContext.request.contextPath}/login"></a></li>
-
-					<c:if test="${sessionScope.user == null}">
-
-					</c:if>
-
-					<c:if test="${sessionScope.user.userRole == 'Admin'}">
-
-					</c:if>
-
-					<c:if test="${sessionScope.user.userRole == 'Student'}">
-
-
-						<li class="nav-item"><a class="nav-link active"
-							aria-current="page"
-							href="${pageContext.request.contextPath}/main" style="background-color: #CEB888;">Map</a></li>
-						<li class="nav-item"><a class="nav-link active"
-							aria-current="page"
-							href="${pageContext.request.contextPath}/leaderboard" style="background-color: #CEB888;">Leaderboard</a></li>
-
-						<li class="nav-item"><a class="nav-link active"
-							aria-current="page"
-							href="${pageContext.request.contextPath}/bookinglist" style="background-color: #CEB888;">Booking</a></li>
-						
-						<li class="nav-item"><a class="nav-link active"
-							aria-current="page"
-							href="${pageContext.request.contextPath}/paymentlist" style="background-color: #CEB888;">Payment History</a></li>
-
-
-						<li class="nav-item dropdown">
-							<a class="nav-link active dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-
-						<c:if test="${empty notifications}">
-
-						<img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/notification_bell.png" style="width: 25px; height: 25px;">
-						</c:if>
-								<c:if test="${not empty notifications}">
-
-									<img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/notification_bell_alert.png" style="width: 35px; height: 25px;">
-								</c:if>
-
+		<div class="collapse navbar-collapse" id="appNav">
+			<ul class="navbar-nav me-auto">
+				<c:if test="${sessionScope.user.userRole == 'Student'}">
+					<li class="nav-item"><a class="nav-link ${path == '/main' ? 'active' : ''}" href="${ctx}/main">Map</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/parkinglist' ? 'active' : ''}" href="${ctx}/parkinglist">Lots</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/bookinglist' ? 'active' : ''}" href="${ctx}/bookinglist">My bookings</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/parkingpals' ? 'active' : ''}" href="${ctx}/parkingpals">Parking Pals</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/carpool' ? 'active' : ''}" href="${ctx}/carpool">Carpools</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/leaderboard' ? 'active' : ''}" href="${ctx}/leaderboard">Leaderboard</a></li>
+				</c:if>
+				<c:if test="${sessionScope.user.userRole == 'Admin'}">
+					<li class="nav-item"><a class="nav-link ${path == '/adminview' ? 'active' : ''}" href="${ctx}/adminview">Lots</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/userList' ? 'active' : ''}" href="${ctx}/userList">Users</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/admin/managepoints' ? 'active' : ''}" href="${ctx}/admin/managepoints">Points</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/admin/review-exp' ? 'active' : ''}" href="${ctx}/admin/review-exp">Expired permits</a></li>
+					<li class="nav-item"><a class="nav-link ${path == '/admin/review-poorpark' ? 'active' : ''}" href="${ctx}/admin/review-poorpark">Poor parking</a></li>
+				</c:if>
+			</ul>
+			<ul class="navbar-nav align-items-lg-center gap-lg-1">
+				<c:if test="${sessionScope.user.userRole == 'Student'}">
+				<li class="nav-item dropdown">
+					<a class="nav-link app-bell" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+						<i class="bi bi-bell"></i>
+						<c:if test="${not empty notifications}"><span class="app-bell-dot"></span></c:if>
+					</a>
+					<div class="dropdown-menu dropdown-menu-end app-notifications">
+						<h6 class="dropdown-header">Notifications</h6>
+						<c:if test="${empty notifications}"><p class="px-3 py-2 mb-0 text-body-secondary small">You're all caught up.</p></c:if>
+						<c:forEach items="${notifications}" var="notif" varStatus="status">
+							<a class="dropdown-item" href="${ctx}/${notificationUrls[status.index]}">
+								<div>${notif.message}</div>
+								<div class="small text-body-secondary">${notif.timeStamp}</div>
 							</a>
-							<div class="dropdown-menu" aria-labelledby="navbarDropdown">
-
-								<c:if test="${empty notifications}">
-									<p style="z-index: 9999; color: red;">No notifications found.</p>
-
-								</c:if>
-
-
-
-								<c:if test="${not empty notifications}">
-									<c:forEach items="${notifications}" var="notif" varStatus="status">
-<%--										<a href="${pageContext.request.contextPath}/${notif.pageToGoTo}">--%>
-
-										<a href="${pageContext.request.contextPath}/${notificationUrls[status.index]}">
-
-										<p style="z-index: 10; color: green;">${notif.message}</p>
-										</a>
-									<span class="timestamp">${notif.timeStamp}</span>
-										<span><hr></span>
-
-									</c:forEach>
-								</c:if>
-
-
-<%--								<c:forEach var="notification" items="${notifications}">--%>
-<%--&lt;%&ndash;									<a class="dropdown-item" href="0">&ndash;%&gt;--%>
-<%--											${notification}--%>
-<%--&lt;%&ndash;										<span class="timestamp">${notification}</span>&ndash;%&gt;--%>
-<%--&lt;%&ndash;									</a>&ndash;%&gt;--%>
-<%--									<!-- Debug: print notification.message -->--%>
-<%--									<c:out value="TEST ${notification}" />--%>
-<%--								</c:forEach>--%>
-							</div>
-						</li>
-
-
-						<li class="nav-item"><a class="nav-link active"
-												aria-current="page"
-												href="${pageContext.request.contextPath}/logout">Logout</a></li>
-
-					</c:if>
-
-				</ul>
-			</div>
-			<div class="float-right" style="margin-left: 700px">
-				<ul class="navbar-nav">
-					<c:if test="${sessionScope.user != null}">
-				
-					</c:if>
-				</ul>
-			</div>
+						</c:forEach>
+					</div>
+				</li>
+				</c:if>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle app-account" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+						<span class="app-avatar">${fn:substring(sessionScope.user.firstName, 0, 1)}${fn:substring(sessionScope.user.lastName, 0, 1)}</span>
+						${sessionScope.user.firstName}
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<c:if test="${sessionScope.user.userRole == 'Student'}">
+						<li><a class="dropdown-item" href="${ctx}/profile"><i class="bi bi-person"></i> Profile and car</a></li>
+						<li><a class="dropdown-item" href="${ctx}/history"><i class="bi bi-clock-history"></i> Parking history</a></li>
+						<li><a class="dropdown-item" href="${ctx}/paymentlist"><i class="bi bi-credit-card"></i> Payments</a></li>
+						<li><a class="dropdown-item" href="${ctx}/referrals"><i class="bi bi-gift"></i> Referrals</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="${ctx}/exp-report"><i class="bi bi-flag"></i> Report an expired meter</a></li>
+						<li><a class="dropdown-item" href="${ctx}/poorpark-report"><i class="bi bi-cone-striped"></i> Report poor parking</a></li>
+						<li><hr class="dropdown-divider"></li>
+						</c:if>
+						<li><a class="dropdown-item" href="${ctx}/settings"><i class="bi bi-gear"></i> Settings</a></li>
+						<li><a class="dropdown-item" href="${ctx}/help"><i class="bi bi-question-circle"></i> Help</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="${ctx}/logout"><i class="bi bi-box-arrow-right"></i> Log out</a></li>
+					</ul>
+				</li>
+			</ul>
 		</div>
+		</c:if>
 	</div>
-
-
 </nav>
-
-<script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>

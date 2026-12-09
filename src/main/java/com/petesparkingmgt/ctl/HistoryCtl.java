@@ -5,6 +5,8 @@ import com.petesparkingmgt.dto.user.FavoriteDTO;
 import com.petesparkingmgt.dao.users.FavoriteDAO;
 import com.petesparkingmgt.dto.user.HistoryDTO;
 import com.petesparkingmgt.dto.user.UserDTO;
+import com.petesparkingmgt.dto.parking.ParkingDTO;
+import com.petesparkingmgt.service.ParkingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,6 +24,8 @@ public class HistoryCtl {
     public HistoryDAO historyDAO;
     @Autowired
     public FavoriteDAO favoriteDAO;
+    @Autowired
+    public ParkingService parkingService;
     @GetMapping("/history")
     public String HistoryPage(Model model, HttpSession session) {
         UserDTO user = (UserDTO) session.getAttribute("user");
@@ -46,10 +50,19 @@ public class HistoryCtl {
             formattedFavList.add(favorite);
         }
         model.addAttribute("favorites", formattedFavList);
+
+        // The page renders these directly now, instead of parsing the strings above in the browser.
+        model.addAttribute("historyItems", historyList);
+        List<ParkingDTO> favoriteLots = new ArrayList<>();
+        for (FavoriteDTO favoriteDTO : favoriteList) {
+            ParkingDTO lot = parkingService.findParkingByName(favoriteDTO.getArea());
+            if (lot != null) favoriteLots.add(lot);
+        }
+        model.addAttribute("favoriteLots", favoriteLots);
         model.addAttribute("username", user.getFirstName() + " " + user.getLastName());
 
         byte[] imageData = user.getProfilePicture();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("profilePic", base64Image);
 
         return "historyPage";

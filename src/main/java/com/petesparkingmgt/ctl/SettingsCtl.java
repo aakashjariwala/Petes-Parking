@@ -60,7 +60,7 @@ public class SettingsCtl {
     @PostMapping("/settingsSaveEmail")
     public String saveEmailSettings(@RequestParam(name = "palPref", required = false) boolean palPref,
                                     @RequestParam(name = "repPref", required = false) boolean repPref,
-                                    @RequestParam(name = "palPref", required = false) boolean expPref,
+                                    @RequestParam(name = "expPref", required = false) boolean expPref,
                                     @RequestParam(name = "timerInput", required = false) Integer timerInput,
                                     HttpSession session,
                                     Model model) {

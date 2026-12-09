@@ -100,7 +100,7 @@ public class CarpoolCtl {
             model.addAttribute("hasCarpool", false);
         }
         byte[] imageData = user.getProfilePicture();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("profilePic", base64Image);
         return "carpool";
     }
@@ -162,7 +162,7 @@ public class CarpoolCtl {
 
         }
         byte[] imageData = user.getProfilePicture();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("profilePic", base64Image);
         return "carpool";
     }
@@ -189,7 +189,7 @@ public class CarpoolCtl {
 
 
         byte[] imageData = user.getProfilePicture();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("profilePic", base64Image);
         return "carpool";
 

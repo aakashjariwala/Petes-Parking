@@ -1,96 +1,42 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Booking Payment</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: darkgoldenrod;
-      color: white;
-    }
-    .container, .info-container {
-      background-color: white;
-      border-radius: 10px;
-      padding: 30px;
-      max-width: 500px;
-      margin: 50px auto;
-      color: black;
-    }
-    h1 {
-      font-size: 36px;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    p {
-      font-size: 18px;
-      text-align: center;
-    }
-    input[type="submit"], input[type="button"] {
-      display: block;
-      width: 100%;
-      background-color: goldenrod;
-      border: none;
-      padding: 15px;
-      color: white;
-      font-size: 18px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    input[type="submit"]:hover {
-      background-color: darkgoldenrod;
-    }
-    input[type="button"]:hover {
-      background-color: darkgoldenrod;
-    }
-  </style>
-</head>
-<body>
-<div class="container">
-  <h1>Book in-advance payment</h1>
-  <p>Points required: ${requiredPoints}</p>
-  <p>Your available points: ${userPoints}</p>
-
-  <c:choose>
-    <c:when test="${userPoints >= requiredPoints}">
-      <form action="${pageContext.request.contextPath}/booking/confirmPayment" method="post">
-        <!-- hidden inputs -->
-        <input type="hidden" id="firstName" name="firstName" value="${firstName}" />
-        <input type="hidden" id="lastName" name="lastName" value="${lastName}" />
-        <input type="hidden" id="email" name="email" value="${email}" />
-        <input type="hidden" id="phoneNumber" name="phoneNumber" value="${phoneNumber}" />
-        <input type="hidden" id="parkingName" name="parkingName" value="${parkingName}" />
-        <input type="hidden" id="slotId" name="slotId" value="${slotId}" />
-        <input type="hidden" id="fromBookingDate" name="fromBookingDate" value="${fromBookingDate}" />
-        <input type="hidden" id="toBookingDate" name="toBookingDate" value="${toBookingDate}" />
-        <input type="hidden" id="fromTime" name="fromTime" value="${fromTime}" />
-        <input type="hidden" id="toTime" name="toTime" value="${toTime}" />
-        <input type="hidden" id="cost" name="cost" value="${requiredPoints}" />
-
-        <input type="submit" value="Confirm Payment" />
-        <input type="button" style="margin-top: 10px;" value="Cancel Payment" onclick="location.href='${pageContext.request.contextPath}/parkinglist'" />
-
-      </form>
-    </c:when>
-    <c:otherwise>
-      <p>You don't have enough points to make this booking.</p>
-      <input type="button" value="Back" onclick="location.href='${pageContext.request.contextPath}/parkinglist'" />
-
-    </c:otherwise>
-  </c:choose>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<div class="page-head"><h1>Confirm with points</h1><p>Booking ahead of time is paid for with points.</p></div>
+<div class="pp-two">
+	<div class="pp-card">
+		<h2>${parkingName}</h2>
+		<dl class="summary">
+			<dt>From</dt><dd>${fromBookingDate} at ${fromTime}</dd>
+			<dt>To</dt><dd>${toBookingDate} at ${toTime}</dd>
+			<dt>Cost</dt><dd>${requiredPoints} points</dd>
+			<dt>You have</dt><dd>${userPoints} points</dd>
+		</dl>
+	</div>
+	<div class="pp-card">
+		<c:choose>
+			<c:when test="${userPoints >= requiredPoints}">
+				<div class="pp-stat">${userPoints - requiredPoints}</div>
+				<p class="pp-muted">points left after this booking</p>
+				<form action="${ctx}/booking/confirmPayment" method="post">
+			<input type="hidden" name="firstName" value="${firstName}">
+			<input type="hidden" name="lastName" value="${lastName}">
+			<input type="hidden" name="email" value="${email}">
+			<input type="hidden" name="phoneNumber" value="${phoneNumber}">
+			<input type="hidden" name="parkingName" value="${parkingName}">
+			<input type="hidden" name="slotId" value="${slotId}">
+			<input type="hidden" name="fromBookingDate" value="${fromBookingDate}">
+			<input type="hidden" name="toBookingDate" value="${toBookingDate}">
+			<input type="hidden" name="fromTime" value="${fromTime}">
+			<input type="hidden" name="toTime" value="${toTime}">
+					<input type="hidden" name="cost" value="${requiredPoints}">
+					<button class="btn btn-primary w-100 mb-2" type="submit">Confirm booking</button>
+					<a class="btn btn-secondary w-100" href="${ctx}/parkinglist">Cancel</a>
+				</form>
+			</c:when>
+			<c:otherwise>
+				<div class="alert alert-warning">You need ${requiredPoints - userPoints} more points to book this ahead of time.</div>
+				<a class="btn btn-secondary w-100" href="${ctx}/parkinglist">Back to lots</a>
+			</c:otherwise>
+		</c:choose>
+	</div>
 </div>
-<div class="info-container">
-  <h2 style="margin: auto">Booking Information</h2>
-  <p>Parking Name: ${parkingName}</p>
-  <p>Slot ID: ${slotId}</p>
-  <p>From Booking Date: ${fromBookingDate}</p>
-  <p>To Booking Date: ${toBookingDate}</p>
-  <p>From Time: ${fromTime}</p>
-  <p>To Time: ${toTime}</p>
-  <p>Cost: ${requiredPoints} points</p>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>

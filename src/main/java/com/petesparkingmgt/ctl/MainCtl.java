@@ -48,7 +48,7 @@ public class MainCtl {
         model.addAttribute("favorites", formattedFavList);
 
         byte[] imageData = user.getProfilePicture();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("profilePic", base64Image);
         parkingService.addOccupancyData(model);
         parkingService.addNameAndAdress(model);

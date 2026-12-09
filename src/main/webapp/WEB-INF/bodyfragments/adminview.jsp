@@ -1,72 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Admin View</title>
-    <!-- Add Bootstrap CSS -->
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: white;
-            color: goldenrod;
-        }
-
-        .btn {
-            background-color: goldenrod;
-            color: black;
-        }
-        .table-striped tbody tr:nth-of-type(odd) {
-            background-color: goldenrod;
-        }
-
-        .table-striped tbody tr.selected {
-            background-color: cornflowerblue;
-        }
-
-        .widget {
-            height: 150px;
-            border: 1px solid goldenrod;
-            transition: background-color 0.3s ease;
-            cursor: pointer;
-        }
-
-        .widget:hover {
-            background-color: goldenrod;
-            color: black;
-        }
-
-        .bg-oldgoldenrod .widget:hover {
-            background-color: black;
-            color: goldenrod;
-        }
-
-        .widget a {
-            display: block;
-            height: 100%;
-            width: 100%;
-            padding: 0 1rem;
-            transition: color 0.3s ease;
-        }
-
-        .widget:hover a {
-            color: black;
-        }
-
-        .bg-oldgoldenrod .widget:hover a {
-            color: goldenrod;
-        }
-        .selected {
-            background-color: cornflowerblue;
-        }
-
-
-    </style>
-</head>
-<body>
-
+<div class="legacy-page">
 <div class="container">
     <h1 class="text-center">Admin View</h1>
 
@@ -124,7 +58,7 @@
             <h3>Users List:</h3>
             <form action="" method="POST" id="userForm">
                 <input type="hidden" name="selectedUserId" id="selectedUserId">
-                <div style="height: 500px; overflow-y: scroll;">
+                <div>
 
                 <table class="table table-striped">
                     <thead>
@@ -166,10 +100,6 @@
 </div>
 
 <!-- Add Bootstrap JS and jQuery -->
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
 <script>
     // Add click event listeners for user rows
     $('.user-row').on('click', function() {
@@ -209,11 +139,4 @@
         window.location.href = '${pageContext.request.contextPath}/logout';
     });
 </script>
-</body>
-</html>
-
-
-
-
-
-
+</div>

@@ -13,6 +13,17 @@ import com.petesparkingmgt.dao.users.UserDAO;
 import com.petesparkingmgt.dao.users.VehicleDAO;
 import com.petesparkingmgt.dao.parking.SlotDAO;
 import com.petesparkingmgt.dto.BookingDTO;
+import com.petesparkingmgt.points.PointsManager;
+import com.petesparkingmgt.dto.carpools.CarpoolDTO;
+import com.petesparkingmgt.dto.carpools.CarpoolUserDTO;
+import com.petesparkingmgt.service.CarpoolService;
+import com.petesparkingmgt.dao.carpools.CarpoolDAO;
+import com.petesparkingmgt.service.CarpoolUsersService;
+import com.petesparkingmgt.dao.users.FriendDAO;
+import com.petesparkingmgt.dto.user.FriendDTO;
+import com.petesparkingmgt.service.FriendService;
+import com.petesparkingmgt.dao.users.FavoriteDAO;
+import com.petesparkingmgt.dto.user.FavoriteDTO;
 import com.petesparkingmgt.dto.parking.ParkingDTO;
 import com.petesparkingmgt.dto.parking.SlotDTO;
 import com.petesparkingmgt.dto.user.HistoryDTO;
@@ -24,7 +35,7 @@ import com.petesparkingmgt.service.ParkingService;
 
 /**
  * Demo profile only: fills the in-memory database with made-up drivers, the six campus lots the main
- * page expects (same as data_entry.txt) and a few bookings. Log in as driver@example.com / demo123 (or admin@example.com / demo123).
+ * page expects (same as data_entry.txt) and a few bookings. Log in as driver@example.com / demo123 (or admin@example.com / demo123). Priya (priya@example.com) is not in a carpool.
  */
 @Component
 @Profile("demo")
@@ -33,6 +44,12 @@ public class DemoData implements CommandLineRunner {
 	@Autowired private UserDAO users;
 	@Autowired private VehicleDAO vehicles;
 	@Autowired private HistoryDAO history;
+	@Autowired private FavoriteDAO favorites;
+	@Autowired private FriendDAO friends;
+	@Autowired private FriendService friendService;
+	@Autowired private CarpoolService carpools;
+	@Autowired private CarpoolDAO carpoolDAO;
+	@Autowired private CarpoolUsersService carpoolMembers;
 	@Autowired private SlotDAO slots;
 	@Autowired private ParkingService parking;
 	@Autowired private BookingService bookings;
@@ -51,8 +68,8 @@ public class DemoData implements CommandLineRunner {
 	@Override
 	public void run(String... args) {
 		UserDTO driver = user("Alex", "Rivera", "driver@example.com", "Student", 340, 3);
-		user("Sam", "Okafor", "sam@example.com", "Student", 520, 5);
-		user("Priya", "Patel", "priya@example.com", "Student", 180, 2);
+		UserDTO sam = user("Sam", "Okafor", "sam@example.com", "Student", 520, 5);
+		UserDTO priya = user("Priya", "Patel", "priya@example.com", "Student", 180, 2);
 		user("Jordan", "Ellis", "jordan@example.com", "Student", 90, 1);
 		user("Pete", "Admin", "admin@example.com", "Admin", 0, 1);
 
@@ -93,8 +110,46 @@ public class DemoData implements CommandLineRunner {
 			history.save(h);
 		}
 
+		for (String lot : new String[] { "Corec Parking Lot", "University St. Parking Garage" }) {
+			FavoriteDTO f = new FavoriteDTO();
+			f.setUserId(driver.getId());
+			f.setArea(lot);
+			favorites.save(f);
+		}
+
+		// Sam is already a Parking Pal; Priya's request is waiting for an answer.
+		invite(sam, driver);
+		friendService.acceptInvite(driver.getEmail(), sam.getEmail());
+		invite(priya, driver);
+
+		// Alex leads a carpool that Sam has joined.
+		CarpoolDTO pool = new CarpoolDTO();
+		pool.setCarPoolName("Lawson Lab Commute");
+		pool.setLeaderId(driver.getId());
+		carpools.add(pool);
+		long poolId = carpoolDAO.getCarpoolDTOByLeaderId(driver.getId()).getId(); // as CarpoolCtl does after saving
+		for (UserDTO member : new UserDTO[] { driver, sam }) {
+			CarpoolUserDTO m = new CarpoolUserDTO();
+			m.setCarpoolId(poolId);
+			m.setUserId(member.getId());
+			m.setStatus(1);
+			carpoolMembers.add(m);
+		}
+
 		notifications.addNotificationFor(driver.getId(), "Your booking at Corec Parking Lot starts at 8:00 AM", "bookinglist");
 		notifications.addNotificationFor(driver.getId(), "Sam Okafor added you as a Parking Pal", "parkingpals");
+	}
+
+	private void invite(UserDTO from, UserDTO to) {
+		FriendDTO f = new FriendDTO();
+		f.setSenderEmail(from.getEmail());
+		f.setSenderFirstName(from.getFirstName());
+		f.setSenderLastName(from.getLastName());
+		f.setRecipientEmail(to.getEmail());
+		f.setRecipientFirstName(to.getFirstName());
+		f.setRecipientLastName(to.getLastName());
+		f.setStatus(0);
+		friends.save(f);
 	}
 
 	private UserDTO user(String first, String last, String email, String role, int points, int level) {
@@ -110,7 +165,7 @@ public class DemoData implements CommandLineRunner {
 		u.setUserRole(role);
 		u.setStatus("Active");
 		u.setPoints(points);
-		u.setLevel(level);
+		u.setLevel(PointsManager.getLevel(points).getLevel()); // the app's own formula
 		return users.save(u);
 	}
 
@@ -133,6 +188,7 @@ public class DemoData implements CommandLineRunner {
 		b.setTotalPrice(price);
 		b.setUserId(u.getId());
 		b.setPaymentStatus("Paid");
+		b.setReqstatus("Approved");
 		b.setTaken(true);
 		bookings.Add(b);
 	}

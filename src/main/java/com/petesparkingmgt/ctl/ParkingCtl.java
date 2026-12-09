@@ -51,7 +51,7 @@ public class ParkingCtl {
 		model.addAttribute("list", list);
 		UserDTO user = (UserDTO) session.getAttribute("user");
 		byte[] imageData = user.getProfilePicture();
-		String base64Image = Base64.getEncoder().encodeToString(imageData);
+		String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
 		model.addAttribute("profilePic", base64Image);
 	return "parkinglist";
 		
@@ -65,6 +65,7 @@ public class ParkingCtl {
 		parkingId = id;
 		List<SlotDTO> slots = slotDao.findByParkingId(id);
         model.addAttribute("list", slots);
+		model.addAttribute("parking", service.findParkingById(id));
 		return "viewslots";
 	}
 	
@@ -83,6 +84,7 @@ public class ParkingCtl {
 		System.out.println("parkingId: "+parkingId);
 		 List<SlotDTO> slots = slotDao.findByParkingId(parkingId);
 	     model.addAttribute("list", slots);
+		model.addAttribute("parking", service.findParkingById(parkingId));
 		return "viewslots";
 	}
 	

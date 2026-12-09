@@ -1,137 +1,47 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>Leaderboard</title>
-  <!-- Add Bootstrap CSS -->
-  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: #CEB888;
-      color: black;
-    }
-    .btn {
-      background-color: #333;
-      color: white;
-    }
-    .container {
-      background-color: white;
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 3%;
-
-    }
-    .back-btn {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-    }
-    th {
-      background-color: #333;
-      color: white;
-    }
-  </style>
-</head>
-<body>
-
-<div class="container">
-  <h1 class="text-center" style="margin-top: 1%; margin-bottom: 1%">Leaderboard</h1>
-  <button class="btn btn-secondary back-btn" onclick="window.location.href='${pageContext.request.contextPath}/main'">&larr; Back</button>
-  <hr/>
-  <c:set var="ENTRIES_PER_PAGE" value="10" />
-  <c:set var="currentPage" value="${param.page ne null ? param.page : 1}" />
-  <c:set var="startIndex" value="${(currentPage - 1) * ENTRIES_PER_PAGE}" />
-  <c:set var="endIndex" value="${fn:length(leaderboardList)}" />
-  <c:set var="globalCounter" value="${startIndex + 1}"/>
-  <c:if test="${startIndex + ENTRIES_PER_PAGE > fn:length(leaderboardList)}">
-    <c:set var="endIndex" value="${fn:length(leaderboardList)}" />
-  </c:if>
-
-  <c:if test="${startIndex + ENTRIES_PER_PAGE <= fn:length(leaderboardList)}">
-    <c:set var="endIndex" value="${startIndex + ENTRIES_PER_PAGE}" />
-  </c:if>
-
-
-  <table class="table table-striped" style="margin-bottom: 3%; width: 95%; margin-left: 2.5%">
-    <thead>
-    <tr>
-      <th>Rank</th>
-      <th>User Name</th>
-      <th>Points</th>
-      <th>Level</th>
-    </tr>
-    </thead>
-    <tbody>
-    <!-- Loop through the users and display the list -->
-    <c:forEach items="${leaderboardList}" var="user" varStatus="status" begin="${startIndex}" end="${endIndex - 1}">
-      <tr>
-        <td>${status.index + 1 + startIndex}</td>
-        <td>${user.firstName} ${user.lastName}</td>
-        <td>${user.points}</td>
-        <td>${user.level}</td>
-      </tr>
-    </c:forEach>
-
-    </tbody>
-  </table>
-
-  <div class="d-flex justify-content-between">
-    <button class="btn btn-primary" style="width: 100px;" onclick="navigate('${currentPage - 1}')" <c:if test="${currentPage == 1}">disabled</c:if>>
-      <i class="fas fa-arrow-left"></i> Back
-    </button>
-    <button class="btn btn-primary" style="width: 100px;" onclick="navigate('${currentPage + 1}')" <c:if test="${endIndex == fn:length(leaderboardList)}">disabled</c:if>>
-      Next <i class="fas fa-arrow-right"></i>
-    </button>
-
-  </div>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="PER_PAGE" value="10" />
+<c:set var="currentPage" value="${param.page ne null ? param.page : 1}" />
+<c:set var="startIndex" value="${(currentPage - 1) * PER_PAGE}" />
+<c:set var="total" value="${fn:length(leaderboardList)}" />
+<c:set var="endIndex" value="${startIndex + PER_PAGE > total ? total : startIndex + PER_PAGE}" />
+<div class="page-head">
+	<h1>Leaderboard</h1>
+	<p>Points come from booking, reporting bad parking and referring friends. Every level up earns a reward.</p>
 </div>
-
-<script>
-  function navigate(page) {
-    window.location.href = `${pageContext.request.contextPath}/leaderboard?page=`+page;
-
-  }
-
-</script>
-
-<script>
-
-  const body = document.querySelector('body');
-  const container = document.querySelector('.container');
-  const table = document.querySelector('table');
-  const header = document.querySelector('h1');
-
-  // Check if themePreference is already set in localStorage
-  if (!localStorage.getItem('themePreference')) {
-    // Set default value if themePreference is not set
-    localStorage.setItem('themePreference', "light");
-  }
-
-  // Get the user's theme preference
-  const savedMode = localStorage.getItem('themePreference');
-
-  // Set the radio button based on the current mode
-  if (savedMode === "light") {
-    updateTheme("light");
-  } else if (savedMode === "dark") {
-    updateTheme("dark");
-  }
-
-  function updateTheme(mode) {
-    if (mode === "light") {
-
-    } else if (mode === "dark") {
-      body.style.backgroundColor = "#333";
-      container.style.backgroundColor = "#565656";
-      table.style.backgroundColor = "white";
-      header.style.color = "white";
-    }
-  }
-</script>
-</body>
-</html>
+<c:if test="${currentPage == 1 && total >= 3}">
+<div class="podium">
+	<c:forEach items="${leaderboardList}" var="u" begin="0" end="2" varStatus="s">
+		<div class="pp-card podium-${s.count}">
+			<div class="podium-rank">${s.count}</div>
+			<div class="app-avatar podium-avatar">${fn:substring(u.firstName, 0, 1)}${fn:substring(u.lastName, 0, 1)}</div>
+			<div class="fw-semibold">${u.firstName} ${u.lastName}</div>
+			<div class="pp-stat">${u.points}</div>
+			<div class="pp-muted small">points &middot; level ${u.level}</div>
+		</div>
+	</c:forEach>
+</div>
+</c:if>
+<div class="table-wrap">
+<table class="table">
+	<thead><tr><th style="width: 80px">Rank</th><th>Driver</th><th>Level</th><th class="text-end">Points</th></tr></thead>
+	<tbody>
+	<c:forEach items="${leaderboardList}" var="u" varStatus="s" begin="${startIndex}" end="${endIndex - 1}">
+		<%-- status.count restarts at 1 on every page, so add the page offset. The old page added it to status.index, which already includes it. --%>
+		<tr class="${u.email == sessionScope.user.email ? 'is-me' : ''}">
+			<td class="fw-semibold">${startIndex + s.count}</td>
+			<td>${u.firstName} ${u.lastName}<c:if test="${u.email == sessionScope.user.email}"> <span class="pp-badge gold ms-1">You</span></c:if></td>
+			<td>${u.level}</td>
+			<td class="text-end fw-semibold">${u.points}</td>
+		</tr>
+	</c:forEach>
+	</tbody>
+</table>
+</div>
+<c:if test="${total > PER_PAGE}">
+<div class="d-flex justify-content-between mt-3">
+	<a class="btn btn-secondary ${currentPage == 1 ? 'disabled' : ''}" href="${ctx}/leaderboard?page=${currentPage - 1}"><i class="bi bi-arrow-left"></i> Previous</a>
+	<a class="btn btn-secondary ${endIndex == total ? 'disabled' : ''}" href="${ctx}/leaderboard?page=${currentPage + 1}">Next <i class="bi bi-arrow-right"></i></a>
+</div>
+</c:if>

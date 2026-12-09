@@ -1,59 +1,24 @@
-<!doctype html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Pete's Parking</title>
-    <style type="text/css">
-        <%@include file="/WEB-INF/css/login-box.css"%>
-
-        body {
-            background-image: url(https://photos.smugmug.com/photos/i-Z5PSS6Q/0/L/i-Z5PSS6Q-L.jpg);
-            background-size: cover;
-            background-repeat: no-repeat;
-        }
-    </style>
-
-<%--    <style><%@include file="/WEB-INF/view/style/style.css"%></style>--%>
-    <link href="/resources/css/login-box.css" rel="stylesheet" type="text/css">
-</head>
-
-
-<body>
-<div class="login">
-
-    <div class="logo">
-        <img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/Petes-Parking-logo.png" width="200" height="200" alt=""/>
-
-        <a href="${pageContext.request.contextPath}/help">
-            <input class = "help-button" type="button" value="Help ">
-        </a>
-
-    </div>
-    <div class="fields">
-        <%@include file="businessMessage.jsp" %>
-
-        <form method="post" action="${pageContext.request.contextPath}/auth" >
-
-            <label for="email">Enter email</label> <br>
-            <input class="text-field" type="email" placeholder="Email" id="email" name="email"><br><br>
-            <label for="lname">Enter password</label> <br>
-
-            <input class="text-field" type="password" placeholder="Password"  id="lname" name="password"><br><br>
-            <input class = "login-button" type="submit" value="Login">
-        </form>
-        <a href="${pageContext.request.contextPath}/forgotpassword">
-            <p id="forgot" href="/forgotpassword">Forgot Password?</p>
-        </a>
-        <p float="left"> Don't have an account?</p>
-
-
-    </div>
-    <a href="${pageContext.request.contextPath}/signup">
-        <input  class = "create-button" type="button" value="Create Account" href="/signup">
-    </a>
-
-
+<%-- Log in. The background is the app's own campus map, dimmed; it used to hotlink a photo from another site. --%>
+<div class="auth-page">
+	<div class="auth-card pp-card">
+		<div class="auth-brand">
+			<img src="${pageContext.request.contextPath}/resources/image/pp-mark.svg" alt="" width="44" height="44">
+			<div>
+				<h1>Pete's Parking</h1>
+				<p>Find and book a spot on campus.</p>
+			</div>
+		</div>
+		<%@include file="businessMessage.jsp" %>
+		<form method="post" action="${pageContext.request.contextPath}/auth">
+			<label class="form-label" for="email">Email</label>
+			<input class="form-control mb-3" type="email" id="email" name="email" autocomplete="email" required>
+			<div class="d-flex justify-content-between">
+				<label class="form-label" for="password">Password</label>
+				<a class="small" href="${pageContext.request.contextPath}/forgotpassword">Forgot it?</a>
+			</div>
+			<input class="form-control mb-4" type="password" id="password" name="password" autocomplete="current-password" required>
+			<input class="btn btn-primary w-100 py-2" type="submit" value="Log in">
+		</form>
+		<p class="text-center mt-4 mb-0 pp-muted">New here? <a href="${pageContext.request.contextPath}/signup">Create an account</a> &middot; <a href="${pageContext.request.contextPath}/help">Help</a></p>
+	</div>
 </div>
-
-</body>
-</html>

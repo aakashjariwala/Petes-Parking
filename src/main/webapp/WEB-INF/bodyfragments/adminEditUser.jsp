@@ -1,58 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>Edit User: ${user.firstName} ${user.lastName}</title>
-  <style>
-    body {
-      background-color: white;
-      font-family: Arial, sans-serif;
-    }
-
-    h1 {
-      color: goldenrod;
-    }
-
-    label {
-      color: black;
-      display: inline-block;
-      width: 120px;
-      text-align: right;
-      margin-bottom: 10px;
-    }
-
-    input[type="text"], input[type="password"], select {
-      width: 200px;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .submit-button {
-      background-color: goldenrod;
-      color: black;
-      border: none;
-      cursor: pointer;
-      padding: 10px 20px;
-      margin-left: 120px;
-      margin-top: 15px;
-    }
-
-    .submit-button:hover {
-      background-color: black;
-      color: goldenrod;
-    }
-  </style>
-</head>
-<body>
+<div class="legacy-page">
 <div class="container">
   <h1>Edit User</h1>
   <form action="${pageContext.request.contextPath}/admin/update" method="POST">
@@ -90,5 +37,4 @@
     <input type="submit" value="Save Changes" class="submit-button">
   </form>
 </div>
-</body>
-</html>
+</div>

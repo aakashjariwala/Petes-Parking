@@ -1,9 +1,1 @@
-<!-- Footer -->
-<%@page import="java.util.Date"%>
-<div style="margin-top: 50px;">
-<footer class="page-footer font-small blue">
-
-
-</footer>
-</div>
-<!-- Footer --></html>
+<footer class="app-footer">Pete's Parking &middot; a CS 307 project at Purdue, remastered in 2026</footer>

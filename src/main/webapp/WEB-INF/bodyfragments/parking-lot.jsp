@@ -11,7 +11,7 @@
 <ol></ol><div class="inside">
   <div class="parkingLot">
     <div class="lotImage">
-      <img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/corec-lot.png" width="350" height="350" alt=""/>
+      <img src="${pageContext.request.contextPath}/resources/image/corec-lot.png" width="350" height="350" alt=""/>
     </div>
     <h2 style="text-align: center">COREC Parking Lot</h2>
     <p style="text-align: center"> France A. Cordova Recreational Sports Center
@@ -19,19 +19,19 @@
     <div class="details">
       <div class="permits">
         <div class="permit_pic">
-          <img src=https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/permit-image.png" height="50" alt=""/>
+          <img src=${pageContext.request.contextPath}/resources/image/permit-image.png" height="50" alt=""/>
         </div>
         <p style="padding-top: 15px">ABC Permits Required</p>
       </div>
       <div class="hours">
         <div class="hours_pic">
-          <img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/hours-image.png" height="50" alt=""/>
+          <img src="${pageContext.request.contextPath}/resources/image/hours-image.png" height="50" alt=""/>
         </div>
         <p style="padding-top: 15px">Permits Required 8am-5pm</p>
       </div>
       <div class="spots">
         <div class="spots_pic">
-          <img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/car-image.png" height="40" alt=""/>
+          <img src="${pageContext.request.contextPath}/resources/image/car-image.png" height="40" alt=""/>
         </div>
         <p style="padding-top: 10px">100 Total Spots</p>
       </div>
