@@ -1,53 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-<head>
-  <title>Admin Review Poor Park Report</title>
-  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: white;
-      color: goldenrod;
-    }
-
-    .table-striped tbody tr:nth-of-type(odd) {
-      background-color: goldenrod;
-    }
-
-    .table-striped tbody tr.selected {
-      background-color: cornflowerblue;
-    }
-
-    .bg-oldgoldenrod .widget:hover {
-      background-color: black;
-      color: goldenrod;
-    }
-
-    .widget a {
-      display: block;
-      height: 100%;
-      width: 100%;
-      padding: 0 1rem;
-      transition: color 0.3s ease;
-    }
-
-    .widget:hover a {
-      color: black;
-    }
-
-    .bg-oldgoldenrod .widget:hover a {
-      color: goldenrod;
-    }
-
-    .table-responsive {
-      max-height: 75%;
-      max-width: 110%;
-    }
-
-  </style>
-</head>
-<body>
-
+<div class="legacy-page">
 <div class="container">
   <h1 class="text-center">Review Poor Parking Reports</h1>
   <div class="table-responsive">
@@ -87,4 +40,4 @@
     <button type="submit" class="btn btn-outline-primary">Back</button>
   </form>
 </div>
-</body>
+</div>

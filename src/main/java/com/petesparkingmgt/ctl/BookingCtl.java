@@ -108,6 +108,14 @@ public class BookingCtl {
 
 		UserDTO user = (UserDTO) session.getAttribute("user");
 
+		// When the form comes back with an error, it still needs the lot and its open slots.
+		ParkingDTO lotForForm = parkingService.findParkingByName(form.getParkingName());
+		if (lotForForm != null) {
+			model.addAttribute("parkingDTO", lotForForm);
+			model.addAttribute("slotList", slotDAO.findByParkingIdAndStatus(lotForForm.getId(), true));
+		}
+		model.addAttribute("user", user);
+
 		System.out.println("form: " + form);
 		try {
 			if (bindingResult.hasErrors()) {
@@ -148,19 +156,21 @@ public class BookingCtl {
 					canPark = true;
 				} else {
 					String area = bean.getParkingName();
-					vehicleDAO.getVehicleDTOByUserId(user.getId());
+					// A driver who never opened their profile has no car record yet: treat that as holding no permits.
+					com.petesparkingmgt.dto.user.VehicleDTO car = vehicleDAO.getVehicleDTOByUserId(user.getId());
+					if (car == null) car = new com.petesparkingmgt.dto.user.VehicleDTO();
 					boolean needA = parkingService.findParkingByName(area).getPermitA().equals("on");
 					boolean needB = parkingService.findParkingByName(area).getPermitB().equals("on");
 					boolean needC = parkingService.findParkingByName(area).getPermitC().equals("on");
 					boolean needCG = parkingService.findParkingByName(area).getPermitCG().equals("on");
 					boolean needR = parkingService.findParkingByName(area).getPermitR().equals("on");
 					boolean needD = parkingService.findParkingByName(area).getPermitD().equals("on");
-					boolean hasA = !(vehicleDAO.getVehicleDTOByUserId(user.getId()).getPermitA() == null);
-					boolean hasB = !(vehicleDAO.getVehicleDTOByUserId(user.getId()).getPermitB() == null);
-					boolean hasC = !(vehicleDAO.getVehicleDTOByUserId(user.getId()).getPermitC() == null);
-					boolean hasCG = !(vehicleDAO.getVehicleDTOByUserId(user.getId()).getPermitCG() == null);
-					boolean hasR = !(vehicleDAO.getVehicleDTOByUserId(user.getId()).getPermitR() == null);
-					boolean hasD = !(vehicleDAO.getVehicleDTOByUserId(user.getId()).getPermitD() == null);
+					boolean hasA = !(car.getPermitA() == null);
+					boolean hasB = !(car.getPermitB() == null);
+					boolean hasC = !(car.getPermitC() == null);
+					boolean hasCG = !(car.getPermitCG() == null);
+					boolean hasR = !(car.getPermitR() == null);
+					boolean hasD = !(car.getPermitD() == null);
 					if ((needA && hasA) || (needB && hasB) || (needC && hasC) || (needCG && hasCG) || (needR && hasR) || (needD && hasD)) {
 						canPark = true;
 					} else if (!needA && !needB && !needC && !needCG && !needR && !needD) {

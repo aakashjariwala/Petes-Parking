@@ -1,179 +1,32 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-         pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="sf"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://java.sun.com/jstl/core_rt" prefix="crt"%>
-<%@taglib uri="http://www.springframework.org/tags" prefix="s"%>
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="ISO-8859-1">
-  <title>User List</title>
-  <style><%@include file="/WEB-INF/css/main-page.css"%></style>
-</head>
-<body>
-
-<div class="sidebar">
-  <div class="profile-area">
-    <img class="profile-pic" src="data:image/jpeg;base64,${profilePic}" alt="Profile Picture">
-    <a href="${pageContext.request.contextPath}/profile">
-      <button id="profileBtn" class="profile-button">${user.firstName} ${user.lastName}</button>
-    </a>
-    <a href="${pageContext.request.contextPath}/main">
-      <button id="homeBtn" class="home-button"><img id="homeIcon" style="width: 62%; height: 65%;" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/HomeIcon.png"></button>
-    </a>
-  </div>
-
-  <div class="button-area">
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/BookIcon.png" style="width: 32%; margin-left: 2%">
-    <a href="${pageContext.request.contextPath}/parkinglist">
-      <button id="bookBtn" class="sidebarPageButtons">Book Reservation</button>
-    </a>
-
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/StarIcon.png" style="width: 24%; margin-left: 6%"/>
-    <a href="${pageContext.request.contextPath}/history">
-      <button id="starBtn" class="sidebarPageButtons">View Favorite Parkings</button>
-    </a>
-
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/PalsIcon.png" style="width: 23%; margin-left: 6%"/>
-    <a href="${pageContext.request.contextPath}/parkingpals">
-      <button id="palBtn" class="sidebarPageButtons">Parking Pals</button>
-    </a>
-
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/carpool.png" style="width: 22%; margin-left: 7%"/>
-    <a href="${pageContext.request.contextPath}/carpool">
-      <button id="carBtn" class="sidebarPageButtons">Carpools</button>
-    </a>
-
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/referrals.png" style="width: 23%; margin-left: 6%"/>
-    <a href="${pageContext.request.contextPath}/referrals">
-      <button id="refBtn" class="sidebarPageButtons">My Referrals</button>
-    </a>
-
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/SettingsIcon.png" style="width: 23%; margin-left: 7%"/>
-    <a href="${pageContext.request.contextPath}/settings">
-      <button id="settingsBtn" class="sidebarPageButtons">Settings</button>
-    </a>
-
-    <img class="sidebarPageIcons" src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/master/src/main/webapp/resources/image/flagIcon.png" style="width: 26%; margin-left: 6%; margin-right: 4%"/>
-    <div class="dropdown">
-      <button id="reportBtn" style="width: 100%; position: relative; padding: 13px 30px; margin-top: 6%; background-color: #D6C49B; border-radius: 5px;">File a Report</button>
-      <div class="dropdown-content1">
-        <a href="${pageContext.request.contextPath}/exp-report">Expiration Report</a>
-        <a href="${pageContext.request.contextPath}/poorpark-report">Poor Parking Report</a>
-      </div>
-    </div>
-  </div>
+<%@taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<div class="page-head">
+	<h1>Parking lots</h1>
+	<p>Every lot on campus. Check which slots are open, then book one.</p>
 </div>
-
-<div id="box" class="container" style="background-color: #CEB888; border-radius: 10px; display: inline-block; vertical-align: top; margin-top: .8%; height: 90%; width: 75%; margin-left: 1%;">
-
-  <h2 style="padding: 30px; margin-top: 2%;">Parking List</h2>
-  <%@include file="businessMessage.jsp" %>
-  <table class="table text-dark" bgcolor="#CEB888" style="margin-top: 3%; padding-bottom: 5%; margin-bottom: 5%; width: 90%; margin-left: 5%">
-    <thead style="background-color: #9D968D; color: black;">
-    <tr>
-      <th scope="col">Parking Name</th>
-      <th scope="col">Address</th>
-      <th scope="col">Number of Slots</th>
-      <c:choose>
-        <c:when test="${sessionScope.user.userRole=='Admin'}">
-          <th scope="col">Action</th>
-        </c:when>
-      </c:choose>
-      <th scope="col">View Parking Slot</th>
-      <th scope="col">Book</th>
-    </tr>
-    </thead>
-    <tbody class="table-striped" style="background-color: white; color: black">
-    <c:forEach items="${list}" var="li" varStatus="u">
-      <tr>
-        <td>${li.parkingName}</td>
-        <td>${li.address}</td>
-        <td>${li.numberOfSlot}</td>
-
-        <c:choose>
-          <c:when test="${sessionScope.user.userRole=='Admin'}">
-            <td>
-              <a href="${pageContext.request.contextPath}/parkingEdit?id=${li.id}">Edit</a>
-              <a href="${pageContext.request.contextPath}/parkingDelete?id=${li.id}">Delete</a>
-            </td>
-          </c:when>
-        </c:choose>
-
-        <td>
-          <a href="${pageContext.request.contextPath}/viewparkingSlot?id=${li.id}">View</a>
-        </td>
-        <td>
-          <a href="${pageContext.request.contextPath}/booking?id=${li.id}">Book</a>
-        </td>
-      </tr>
-    </c:forEach>
-    </tbody>
-  </table>
-  <div height="10"></div>
-
+<%@include file="businessMessage.jsp" %>
+<div class="pp-grid">
+	<c:forEach items="${list}" var="li">
+		<c:set var="lotName" value="${li.parkingName}" />
+		<%@include file="lot-image.jspf" %>
+		<div class="pp-card lot-card">
+			<c:if test="${not empty lotImage}"><img class="lot-photo" src="${ctx}/resources/image/${lotImage}" alt="Aerial photo of ${li.parkingName}"></c:if>
+			<div class="lot-body">
+				<h2>${li.parkingName}</h2>
+				<p class="pp-muted"><i class="bi bi-geo-alt"></i> ${li.address}</p>
+				<p class="pp-muted"><i class="bi bi-p-square"></i> ${li.numberOfSlot} slots</p>
+				<div class="d-flex gap-2 mt-3">
+					<c:if test="${sessionScope.user.userRole != 'Admin'}"><a class="btn btn-primary flex-fill" href="${ctx}/booking?id=${li.id}">Book a spot</a></c:if>
+					<a class="btn btn-secondary flex-fill" href="${ctx}/viewparkingSlot?id=${li.id}">See slots</a>
+				</div>
+				<c:if test="${sessionScope.user.userRole == 'Admin'}">
+					<div class="d-flex gap-3 mt-3 small">
+						<a href="${ctx}/parkingEdit?id=${li.id}">Edit</a>
+						<a class="text-danger" href="${ctx}/parkingDelete?id=${li.id}">Delete</a>
+					</div>
+				</c:if>
+			</div>
+		</div>
+	</c:forEach>
 </div>
-<script>
-  const sidebar = document.querySelector('.sidebar');
-  const profileBtn = document.getElementById('profileBtn');
-  const homeBtn = document.getElementById('homeBtn');
-  const homeIcon = document.getElementById('homeIcon');
-  const bookBtn = document.getElementById('bookBtn');
-  const starBtn = document.getElementById('starBtn');
-  const palBtn = document.getElementById('palBtn');
-  const carBtn = document.getElementById('carBtn');
-  const refBtn = document.getElementById('refBtn');
-  const settingsBtn = document.getElementById('settingsBtn');
-  const main = document.getElementById('main');
-  const container = document.querySelector('.container');
-  const box = document.getElementById('box');
-  const header = document.querySelector('h2');
-
-// Check if themePreference is already set in localStorage
-  if (!localStorage.getItem('themePreference')) {
-    // Set default value if themePreference is not set
-    localStorage.setItem('themePreference', "light");
-  }
-
-// Get the user's theme preference
-  const savedMode = localStorage.getItem('themePreference');
-
-// Set the radio button based on the current mode
-  if (savedMode === "light") {
-    updateTheme("light");
-  } else if (savedMode === "dark") {
-    updateTheme("dark");
-  }
-
-  function updateTheme(mode) {
-    if (mode === "light") {
-      sidebar.style.backgroundColor = "#CEB888";
-      container.style.backgroundColor = "#CEB888";
-    } else if (mode === "dark") {
-      sidebar.style.backgroundColor = "#565656";
-      profileBtn.style.backgroundColor = "#333";
-      homeBtn.style.backgroundColor = "#333";
-      bookBtn.style.backgroundColor = "#333";
-      starBtn.style.backgroundColor = "#333";
-      palBtn.style.backgroundColor = "#333";
-      carBtn.style.backgroundColor = "#333";
-      refBtn.style.backgroundColor = "#333";
-      settingsBtn.style.backgroundColor = "#333";
-      reportBtn.style.backgroundColor = "#333";
-      profileBtn.style.color = "#fff";
-      homeIcon.style.filter = "invert(1)";
-      bookBtn.style.color = "#fff";
-      starBtn.style.color = "#fff";
-      palBtn.style.color = "#fff";
-      carBtn.style.color = "#fff";
-      refBtn.style.color = "#fff";
-      settingsBtn.style.color = "#fff";
-      reportBtn.style.color = "#fff";
-      box.style.backgroundColor = "#565656"
-      header.style.color = "white";
-    }
-  }
-</script>
-</body>
-</html>

@@ -71,7 +71,7 @@
 </head>
 <body>
 <div class="splash-container">
-    <img src="https://raw.githubusercontent.com/Petes-Parking/Petes-Parking/4b67a199ff3d8a5cecb315b72bdcf245aedcf515/src/main/webapp/resources/image/Petes-Parking-logo.svg" width="400" height="400" alt=""/>
+    <img src="${pageContext.request.contextPath}/resources/image/Petes-Parking-logo.svg" width="400" height="400" alt=""/>
 
     <h1>Welcome to Pete's Parking!</h1>
     <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">

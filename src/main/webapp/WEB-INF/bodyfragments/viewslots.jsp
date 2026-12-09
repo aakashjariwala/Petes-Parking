@@ -1,52 +1,24 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="sf"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://java.sun.com/jstl/core_rt" prefix="crt"%>
-<%@taglib uri="http://www.springframework.org/tags" prefix="s"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>User List</title>
-</head>
-<body >
-
-<div class="container" >
-
-<h2 style="padding: 30px">Slots</h2>
-<%@include file="businessMessage.jsp" %>
-<table class="table">
-  <thead>
-    <tr>
-      <th scope="col">Slots</th>
-      <th scope="col">Status</th>
-      <th scope="col">Action</th>
-    </tr>
-  </thead>
-  <tbody>
-  <c:forEach items="${list}" var="li" varStatus="u">
-    <tr>     
-      <td><span>Slot </span> ${li.slot}</td>
-      <c:choose>
-      <c:when test="${li.status == true}">
-      <td class="bg-success">Available</td>   
-        
-      </c:when>     
-      <c:otherwise>
-      <td class="bg-danger">Booked</td>
-      <c:if test="${sessionScope.user.userRole == 'Admin'}">
-      <td><a class="nav-link active" aria-current="page" href="${pageContext.request.contextPath}/updateslot?id=${li.id}">Mark It Available</a></td>
-      </c:if>
-      </c:otherwise> 
-      </c:choose>
-
-    </tr>
-   </c:forEach>
-  </tbody>
-</table>
-
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="open" value="0" />
+<c:forEach items="${list}" var="li"><c:if test="${li.status}"><c:set var="open" value="${open + 1}" /></c:if></c:forEach>
+<div class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+	<div>
+		<a class="small" href="${ctx}/parkinglist"><i class="bi bi-arrow-left"></i> All lots</a>
+		<h1 class="mt-2">${empty parking ? 'Slots' : parking.parkingName}</h1>
+		<p>${open} of ${list.size()} slots open right now.</p>
+	</div>
+	<c:if test="${sessionScope.user.userRole != 'Admin' && parking != null}"><a class="btn btn-primary" href="${ctx}/booking?id=${parking.id}">Book a spot</a></c:if>
 </div>
-
-</body>
-</html>
+<%@include file="businessMessage.jsp" %>
+<div class="slot-grid">
+	<c:forEach items="${list}" var="li">
+		<div class="slot ${li.status ? 'free' : 'taken'}">
+			<div class="slot-num">${li.slot}</div>
+			<div class="slot-state">${li.status ? 'Open' : 'Booked'}</div>
+			<c:if test="${!li.status && sessionScope.user.userRole == 'Admin'}">
+				<a class="small" href="${ctx}/updateslot?id=${li.id}">Mark open</a>
+			</c:if>
+		</div>
+	</c:forEach>
+</div>

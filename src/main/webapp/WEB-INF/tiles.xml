@@ -12,9 +12,9 @@
         <put-attribute name="footer" value="/WEB-INF/basefragments/footer.jsp" />
     </definition>
 
-    <definition name="register.def" template="/WEB-INF/bodyfragments/register.jsp">
-        <put-attribute name="title" value="" />
-        <put-attribute name="body" value="" />
+    <definition name="register.def" extends="base.definition">
+        <put-attribute name="title" value="Sign up" />
+        <put-attribute name="body" value="/WEB-INF/bodyfragments/register.jsp" />
     </definition>
 
     <!-- Home Page  -->
@@ -69,19 +69,19 @@
     </definition>
 
     <!-- Admin Page  -->
-    <definition name="adminview" template="/WEB-INF/bodyfragments/adminview.jsp">
+    <definition name="adminview" extends="base.definition">
         <put-attribute name="title" value="Admin View" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/adminview.jsp" />
     </definition>
 
     <!-- Booking Payment Page  -->
-    <definition name="bookingpayment" template="/WEB-INF/bodyfragments/bookingpayment.jsp">
-        <put-attribute name="title" value="Admin View" />
+    <definition name="bookingpayment" extends="base.definition">
+        <put-attribute name="title" value="Confirm booking" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/bookingpayment.jsp" />
     </definition>
 
     <!-- Leaderboard Page  -->
-    <definition name="leaderboard" template="/WEB-INF/bodyfragments/leaderboard.jsp">
+    <definition name="leaderboard" extends="base.definition">
         <put-attribute name="title" value="Leaderboard" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/leaderboard.jsp" />
     </definition>
@@ -182,13 +182,13 @@
     </definition>
 
     <!-- Level up pop-up -->
-    <definition name="levelup" template="/WEB-INF/bodyfragments/levelup.jsp">
-        <put-attribute name="title" value="Carpools" />
+    <definition name="levelup" extends="base.definition">
+        <put-attribute name="title" value="Level up" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/levelup.jsp" />
     </definition>
 
     <!-- Error  -->
-    <definition name="error" template="/WEB-INF/bodyfragments/error.jsp">
+    <definition name="error" extends="base.definition">
         <put-attribute name="title" value="Error" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/error.jsp" />
     </definition>
@@ -218,20 +218,20 @@
     </definition>
 
 <!--        Admin Edit View-->
-    <definition name="adminEditUser" template="/WEB-INF/bodyfragments/adminEditUser.jsp">
+    <definition name="adminEditUser" extends="base.definition">
         <put-attribute name="title" value="" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/adminEditUser.jsp" />
     </definition>
 
 
     <!--        Admin Edit View-->
-    <definition name="referrals" template="/WEB-INF/bodyfragments/referrals.jsp">
+    <definition name="referrals" extends="base.definition">
         <put-attribute name="title" value="" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/referrals.jsp" />
     </definition>
 
     <!--        Admin Edit View-->
-    <definition name="specificArea" template="/WEB-INF/bodyfragments/specificArea.jsp">
+    <definition name="specificArea" extends="base.definition">
         <put-attribute name="title" value="" />
         <put-attribute name="body" value="/WEB-INF/bodyfragments/specificArea.jsp" />
     </definition>

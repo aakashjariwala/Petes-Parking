@@ -4,18 +4,11 @@
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://java.sun.com/jstl/core_rt" prefix="crt"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="s"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>User List</title>
-</head>
-<body >
-
+<%@include file="businessMessage.jsp" %>
+<div class="legacy-page">
 <div class="container" >
 
-<h2 style="padding: 20px">Pending Request</h2>
-<%@include file="businessMessage.jsp" %>
+<h2>Pending Request</h2>
 <table class="table bg-light text-dark">
   <thead>
     <tr>
@@ -50,6 +43,4 @@
 			  <button type="submit" class="btn btn-outline-primary">Back</button>
 		</form>
 </div>
-
-</body>
-</html>
+</div>

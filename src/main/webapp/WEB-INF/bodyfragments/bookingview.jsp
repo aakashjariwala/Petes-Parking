@@ -1,171 +1,56 @@
-<%@page import="java.text.DateFormat"%>
 <%@taglib uri="http://www.springframework.org/tags/form" prefix="sf"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://java.sun.com/jstl/core_rt" prefix="crt"%>
+<%@taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="s"%>
-<%DateFormat df = new java.text.SimpleDateFormat("yyyy-MM-dd"); %>
-<section class="vh-100 gradient-custom ">
-  <div class="container py-5 h-100">
-    <div class="row justify-content-center align-items-center h-100">
-      <div class="col-12 col-lg-9 col-xl-7">
-        <div class="card shadow-2-strong card-registration" style="border-radius: 15px;">
-          <div class="card-body p-4 p-md-5">
-           <%@include file="businessMessage.jsp" %>
-            <h3 class="mb-4 pb-2 pb-md-0 mb-md-5">Book Parking</h3>
-            <sf:form method="post" action="${pageContext.request.contextPath}/addBooking" modelAttribute="form">
-            <sf:input type="hidden" id="id" class="form-control form-control-lg" path="id" name="id" value="${form.id}"/>
-                <sf:input type="hidden" id="id" class="form-control form-control-lg" path="userId" name="userId" value="${user.id}"/>
+<%@page import="java.text.SimpleDateFormat"%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="today" value="<%= new SimpleDateFormat(\"yyyy-MM-dd\").format(new java.util.Date()) %>" />
+<c:set var="lotName" value="${parkingDTO.parkingName}" />
+<%@include file="lot-image.jspf" %>
+<div class="page-head">
+	<a class="small" href="${ctx}/parkinglist"><i class="bi bi-arrow-left"></i> All lots</a>
+	<h1 class="mt-2">Book a spot</h1>
+	<p>Bookings can run up to 10 hours. Your permits are checked against the lot when you book.</p>
+</div>
+<%@include file="businessMessage.jsp" %>
+<div class="pp-two booking-layout">
+	<sf:form cssClass="pp-card" method="post" action="${ctx}/addBooking" modelAttribute="form">
+		<sf:input type="hidden" path="id" value="${form.id}" />
+		<sf:input type="hidden" path="userId" value="${user.id}" />
+		<sf:input type="hidden" path="firstName" value="${user.firstName}" />
+		<sf:input type="hidden" path="lastName" value="${user.lastName}" />
+		<sf:input type="hidden" path="email" value="${user.email}" />
+		<sf:input type="hidden" path="phoneNumber" value="${user.phoneNumber}" />
+		<sf:input type="hidden" path="parkingName" value="${parkingDTO.parkingName}" />
+		<sf:errors path="*" element="div" cssClass="alert alert-danger py-2" />
 
-                <div class="row">
-              
-                <div class="col-md-6 mb-4">
-                  <div class="form-outline">   
-                  <s:bind path="firstName">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                  <sf:input type="text" id="firstName" class="form-control form-control-lg" path="firstName" name="firstName" value="${user.firstName}" readonly="true"/>
-                  </s:bind>      
-                  <label class="form-label" for="firstName">firstName</label>
-                  
-                  </div>
-				 
-                </div>
-                <div class="col-md-6 mb-4">
-                
-                  <div class="form-outline">
-                  <s:bind path="lastName">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="text" id="lastName" class="form-control form-control-lg" path="lastName" value="${user.lastName}" readonly="true"/>
-                    <label class="form-label" for="lastName">lastName</label>
-                  </s:bind>
-                  </div>
-               
-                </div>
-                
-              </div>
-
-              <div class="row">
-
-                <div class="col-md-6 mb-4 pb-2">
-                 <s:bind path="email">
-                  <div class="form-outline">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="tel" id="email" class="form-control form-control-lg" path="email" value="${user.email}" readonly="true"/>
-                    <label class="form-label" for="email">Email</label>
-                  </div>
-					</s:bind>
-                </div> 
-                
-                <div class="col-md-6 mb-4 pb-2">
-                 <s:bind path="phoneNumber">
-                  <div class="form-outline">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="tel" id="phoneNumber" class="form-control form-control-lg" path="phoneNumber" value="${user.phoneNumber}" readonly="true"/>
-                    <label class="form-label" for="phoneNumber">Phone Number</label>
-                  </div>
-					</s:bind>
-                </div> 
-                
-              </div>
-              
-                <div class="row">
-
-                <div class="col-md-6 mb-4 pb-2">
-                 <s:bind path="parkingName">
-                  <div class="form-outline">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="tel" id="parkingName" class="form-control form-control-lg" path="parkingName" value="${parkingDTO.parkingName}" readonly="true"/>
-                    <label class="form-label" for="parkingName">parkingName</label>
-                  </div>
-					</s:bind>
-                </div> 
-                
-               <div class="col-md-6 mb-4 pb-2">    
-               <label class="form-label select-label">Select slot</label>             
-                 
-                  <select class="select form-control-lg" name="slotId">
-                  <option value="1" disabled>Select slot</option>
-                    <c:forEach items="${slotList}" var="list" varStatus="u">
-                    <option value="${list.id}">${list.slot}</option>
-                    </c:forEach>
-                  </select>
-                  
-                </div>
-  
-                
-              </div>
-              
-                <div class="row">
-                
-                <div class="col-md-6 mb-4 d-flex align-items-center">
-                  <s:bind path="fromBookingDate">
-                  <div class="form-outline datepicker w-100">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="date" class="form-control form-control-lg" id="fromBookingDate" path="fromBookingDate" placeholder="dd/MM/yyyy" min="<%= df.format(new java.util.Date())%>"/>
-                    <label for="fromBookingDate" class="form-label">fromBookingDate</label>
-                  </div>
-                  </s:bind>
-                </div>
-                
-                
-                 <div class="col-md-6 mb-4 d-flex align-items-center">
-                  <s:bind path="fromTime">
-                  <div class="form-outline datepicker w-100">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="time" class="form-control form-control-lg" id="fromTime" path="fromTime" placeholder="HH:MM:SS"/>
-                    <label for="fromTime" class="form-label">fromTime</label>
-                  </div>
-                  </s:bind>
-                </div>
-                
-                </div>
-              
-               <div class="row">
-                
-                <div class="col-md-6 mb-4 d-flex align-items-center">
-                  <s:bind path="toBookingDate">
-                  <div class="form-outline datepicker w-100">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="date" class="form-control form-control-lg" id="toBookingDate" path="toBookingDate" placeholder="dd/MM/yyyy" min="<%= df.format(new java.util.Date())%>"/>
-                    <label for="toBookingDate" class="form-label">toBookingDate</label>
-                  </div>
-                  </s:bind>
-                </div>
-                
-                
-                 <div class="col-md-6 mb-4 d-flex align-items-center">
-                  <s:bind path="toTime">
-                  <div class="form-outline datepicker w-100">
-                  <font color="red" style="font-size: 15px"><sf:errors path="${status.expression}" /></font>
-                    <sf:input type="time" class="form-control form-control-lg" id="toTime" path="toTime" placeholder="HH:MM:SS"/>
-                    <label for="toTime" class="form-label">toTime</label>
-                  </div>
-                  </s:bind>
-                </div>
-                
-                </div>
- 
-                <c:choose>
-  				<c:when test="${form.id>0}">
-   				  <div class="mt-4 pt-2">
-                <input class="btn btn-primary btn-lg" type="submit" value="Add" />
-              </div>   
- 			</c:when>
-
-  			<c:otherwise>
-             <div class="mt-4 pt-2">
-                <input class="btn btn-primary btn-lg" type="submit" value="Add" />
-              </div>
-  			</c:otherwise>
-			</c:choose> 
-
-           </sf:form>
-              <form method = "post" action="${pageContext.request.contextPath}/addFavorite" style="display: inline-block;">
-                  <input type="hidden" name="area" value="${parkingDTO.parkingName}">
-                  <button class="favBtn" type="submit" style="width: 150px; height: 50px; border-radius: 5px;">Favorite this area!</button>
-              </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+		<label class="form-label" for="slotId">Slot</label>
+		<c:choose>
+			<c:when test="${empty slotList}"><div class="pp-empty mb-3">No open slots in this lot right now.</div></c:when>
+			<c:otherwise>
+				<select class="form-select mb-4" id="slotId" name="slotId">
+					<c:forEach items="${slotList}" var="sl"><option value="${sl.id}">Slot ${sl.slot}</option></c:forEach>
+				</select>
+			</c:otherwise>
+		</c:choose>
+		<div class="row g-3">
+			<div class="col-sm-6"><label class="form-label" for="fromBookingDate">From</label><sf:input type="date" class="form-control" id="fromBookingDate" path="fromBookingDate" min="${today}" /></div>
+			<div class="col-sm-6"><label class="form-label" for="fromTime">Start time</label><sf:input type="time" class="form-control" id="fromTime" path="fromTime" /></div>
+			<div class="col-sm-6"><label class="form-label" for="toBookingDate">To</label><sf:input type="date" class="form-control" id="toBookingDate" path="toBookingDate" min="${today}" /></div>
+			<div class="col-sm-6"><label class="form-label" for="toTime">End time</label><sf:input type="time" class="form-control" id="toTime" path="toTime" /></div>
+		</div>
+		<button class="btn btn-primary mt-4 px-4" type="submit" ${empty slotList ? 'disabled' : ''}>Book it</button>
+	</sf:form>
+	<div class="pp-card lot-card">
+		<c:if test="${not empty lotImage}"><img class="lot-photo" src="${ctx}/resources/image/${lotImage}" alt="Aerial photo of ${parkingDTO.parkingName}"></c:if>
+		<div class="lot-body">
+			<h2>${parkingDTO.parkingName}</h2>
+			<p class="pp-muted"><i class="bi bi-geo-alt"></i> ${parkingDTO.address}</p>
+			<p class="pp-muted"><i class="bi bi-p-square"></i> ${fn:length(slotList)} of ${parkingDTO.numberOfSlot} slots open</p>
+			<form class="mt-3" method="post" action="${ctx}/addFavorite">
+				<input type="hidden" name="area" value="${parkingDTO.parkingName}">
+				<button class="btn btn-sm btn-secondary" type="submit"><i class="bi bi-star"></i> Save as favorite</button>
+			</form>
+		</div>
+	</div>
+</div>

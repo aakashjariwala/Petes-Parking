@@ -58,7 +58,7 @@ public class ProfileCtl {
         }
 
         byte[] imageData = user.getProfilePicture();
-        String base64Image = Base64.getEncoder().encodeToString(imageData);
+        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
         model.addAttribute("profilePic", base64Image);
 
         NotificationService.addNotifications(model, notificationService, user.getId());
@@ -78,7 +78,7 @@ public class ProfileCtl {
         if (exist != null){
             // Update and return back to database
             exist.setMake1(form.getMake1());
-            exist.setModel1(form.getModel2());
+            exist.setModel1(form.getModel1());
             exist.setColor1(form.getColor1());
             exist.setLicense1(form.getLicense1());
             exist.setMake2(form.getMake2());
