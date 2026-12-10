@@ -56,13 +56,10 @@ To use MySQL, run without the `demo` profile. It connects to `petesparkingdb` on
 
 ## How it works
 
-```mermaid
-flowchart LR
-  browser["Browser"] -->|forms| ctl["Spring MVC controllers<br/>(ctl/)"]
-  ctl --> svc["Services"] --> dao["Spring Data DAOs"] --> db[("MySQL<br/>(H2 in demo mode)")]
-  ctl -->|model| views["JSP views<br/>in Tiles layouts"]
-  job["BookingUpdater<br/>(every minute)"] --> dao
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img src="docs/readme/architecture-light.svg" alt="How the parts connect: the browser sends forms to the Spring MVC controllers, which call services and pass a model to JSP views in Tiles layouts. Services and a BookingUpdater job that runs every minute go through Spring Data DAOs to MySQL, or H2 in demo mode.">
+</picture>
 
 | Path | What it is |
 |---|---|
