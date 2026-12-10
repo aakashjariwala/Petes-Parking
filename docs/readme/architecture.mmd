@@ -1,0 +1,5 @@
+flowchart LR
+  browser["Browser"] -->|forms| ctl["Spring MVC controllers<br/>(ctl/)"]
+  ctl --> svc["Services"] --> dao["Spring Data DAOs"] --> db[("MySQL<br/>(H2 in demo mode)")]
+  ctl -->|model| views["JSP views<br/>in Tiles layouts"]
+  job["BookingUpdater<br/>(every minute)"] --> dao
