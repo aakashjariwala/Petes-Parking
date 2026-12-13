@@ -8,7 +8,7 @@
 <c:set var="endIndex" value="${startIndex + PER_PAGE > total ? total : startIndex + PER_PAGE}" />
 <div class="page-head">
 	<h1>Leaderboard</h1>
-	<p>Points come from booking, reporting bad parking and referring friends. Every level up earns a reward.</p>
+	<p>Points come from booking, reporting bad parking and referring friends. Points add up to levels.</p>
 </div>
 <c:if test="${currentPage == 1 && total >= 3}">
 <div class="podium">
