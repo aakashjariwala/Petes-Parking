@@ -319,7 +319,7 @@ public class BookingCtl {
 							int addedPoints = historyService.getPointsFor(member.getId());
 							System.out.println("Adding " + addedPoints + " to " + member.getPoints() + " for " + member.getEmail());
 							member.setPoints(member.getPoints() + addedPoints);
-							PointsManager.LevelWrapper memWrapper = PointsManager.getLevel(user.getPoints());
+							PointsManager.LevelWrapper memWrapper = PointsManager.getLevel(member.getPoints());
 
 							member.setLevel(memWrapper.getLevel());
 							userService.update(member);
@@ -404,7 +404,7 @@ public class BookingCtl {
 				int addedPoints = historyService.getPointsFor(member.getId());
 				System.out.println("Adding " + addedPoints + " to " + member.getPoints() + " for " + member.getEmail());
 				member.setPoints(member.getPoints() + addedPoints);
-				PointsManager.LevelWrapper memWrapper = PointsManager.getLevel(user.getPoints());
+				PointsManager.LevelWrapper memWrapper = PointsManager.getLevel(member.getPoints());
 
 				member.setLevel(memWrapper.getLevel());
 				userService.update(member);
