@@ -34,7 +34,7 @@ public class EmailService {
                 "\n" +
                 "Name on Card: " + payment.getNameOnCard() + "\n" +
                 "\n" +
-                "Card Number: " + payment.getCardNumber() + "\n" +
+                "Card Number: " + lastFour(payment.getCardNumber()) + "\n" +
                 "\n" +
                 "To see more, please view your account on Pete's Parking.\n" +
                 "\n" +
@@ -237,7 +237,19 @@ public class EmailService {
         sendEmail(recipientEmail, subject, body);
     }
 
+    private static String lastFour(String cardNumber) {
+        if (cardNumber == null || cardNumber.length() <= 4) return "****";
+        return "**** " + cardNumber.substring(cardNumber.length() - 4);
+    }
+
     public void sendEmail(String recipient, String subject, String body) throws NoSuchAlgorithmException, KeyManagementException {
+        String username = System.getenv("MAIL_USERNAME");
+        String password = System.getenv("MAIL_PASSWORD");
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            System.out.println("Email is off (MAIL_USERNAME and MAIL_PASSWORD aren't set). Not sent: " + subject);
+            return;
+        }
+
         // Set SSL context with TLSv1.2 protocol explicitly
         SSLContext sslContext = SSLContext.getInstance("TLSv1.2");
         sslContext.init(null, null, null);
@@ -254,7 +266,7 @@ public class EmailService {
         Session mySession = Session.getInstance(props,
                 new javax.mail.Authenticator() {
                     protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication("petesparkingapp@gmail.com", "accuoanuljpemsuc");
+                        return new PasswordAuthentication(username, password);
                     }
                 });
 
@@ -263,7 +275,7 @@ public class EmailService {
             MimeMessage message = new MimeMessage(mySession);
 
             // Set From: header field of the header.
-            message.setFrom(new InternetAddress("petesparkingpurdue@gmail.com"));
+            message.setFrom(new InternetAddress(username));
 
             // Set To: header field of the header.
             message.addRecipient(Message.RecipientType.TO, new InternetAddress(recipient));
