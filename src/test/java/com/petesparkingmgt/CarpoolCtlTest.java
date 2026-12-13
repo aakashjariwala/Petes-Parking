@@ -1,5 +1,6 @@
 package com.petesparkingmgt;
 
+import org.springframework.test.context.ActiveProfiles;
 import com.petesparkingmgt.dao.carpools.CarpoolDAO;
 import com.petesparkingmgt.dto.carpools.CarpoolDTO;
 import com.petesparkingmgt.form.CarpoolForm;
@@ -38,6 +39,7 @@ import javax.servlet.http.HttpSession;
 @org.junit.jupiter.api.extension.ExtendWith(MockitoExtension.class)
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest
+@ActiveProfiles("test")
 public class CarpoolCtlTest {
 	@Autowired
 	private MockMvc mockMvc;

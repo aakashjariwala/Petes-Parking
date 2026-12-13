@@ -1,5 +1,6 @@
 package com.petesparkingmgt;
 
+import org.springframework.test.context.ActiveProfiles;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -27,6 +28,7 @@ import java.util.Optional;
 @AutoConfigureTestDatabase(replace = Replace.NONE)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 
+@ActiveProfiles("test")
 public class UserRepositoryLayerTests {
 	@Autowired
 	private UserDAO userdao;
