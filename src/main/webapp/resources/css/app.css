@@ -208,6 +208,6 @@ body.app:has(.auth-page) .app-footer { color: rgba(255, 255, 255, .55); }
 .summary { display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; margin: 0; }
 .summary dt { color: var(--bs-secondary-color); font-weight: 500; }
 .summary dd { margin: 0; font-weight: 600; }
-.booking-layout { grid-template-columns: minmax(0, 1fr) 340px; }
+@media (min-width: 961px) { .booking-layout { grid-template-columns: minmax(0, 1fr) 340px; } }
 .legacy-page img[src*="Petes-Parking-logo"] { display: block; width: 120px; margin: 0 auto 12px; }
 [data-bs-theme="dark"] .legacy-page img[src*="Petes-Parking-logo"] { filter: invert(1); }

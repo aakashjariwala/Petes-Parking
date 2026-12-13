@@ -13,6 +13,7 @@ import com.petesparkingmgt.form.CarpoolAddMemberForm;
 import com.petesparkingmgt.form.CarpoolResponseForm;
 import com.petesparkingmgt.service.CarpoolService;
 import com.petesparkingmgt.service.CarpoolUsersService;
+import com.petesparkingmgt.service.NotificationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -45,6 +46,9 @@ public class CarpoolUsersCtlTest {
 
     @Mock
     private CarpoolDAO carpoolDAO;
+
+    @Mock
+    private NotificationService notificationService;
 
     @Mock
     private Model model;

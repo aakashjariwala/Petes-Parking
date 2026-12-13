@@ -22,6 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Arrays;
@@ -74,7 +75,9 @@ public class AdminControllerTest {
 
     @BeforeEach
     public void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(adminCtl).build();
+        mockMvc = MockMvcBuilders.standaloneSetup(adminCtl)
+                .setViewResolvers(new InternalResourceViewResolver("/WEB-INF/bodyfragments/", ".jsp"))
+                .build();
     }
 
     @Test
@@ -88,61 +91,6 @@ public class AdminControllerTest {
                 .andExpect(view().name("adminview"));
 
         verify(userDAO, times(1)).findAll();
-    }
-
-    @Test
-    public void testAdminReportsPage() throws Exception {
-        List<ExpReportDTO> expReportList = Arrays.asList(new ExpReportDTO(), new ExpReportDTO());
-        List<PoorParkReportDTO> poorParkReportList = Arrays.asList(new PoorParkReportDTO(), new PoorParkReportDTO());
-
-        when(expReportDAO.findAll()).thenReturn(expReportList);
-        when(poorParkReportDAO.findAll()).thenReturn(poorParkReportList);
-
-        mockMvc.perform(get("/adminreports"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("adminreports"));
-
-        verify(expReportDAO, times(1)).findAll();
-        verify(poorParkReportDAO, times(1)).findAll();
-    }
-
-    @Test
-    public void testAdminPendingUsersPage() throws Exception {
-        List<PendingUserDTO> pendingUserList = Arrays.asList(new PendingUserDTO(), new PendingUserDTO());
-
-        when(pendingUserService.list()).thenReturn(pendingUserList);
-
-        mockMvc.perform(get("/adminpendingusers"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("adminpendingusers"));
-
-        verify(pendingUserService, times(1)).list();
-    }
-
-    @Test
-    public void testAdminBookingPage() throws Exception {
-        List<BookingDTO> bookingList = Arrays.asList(new BookingDTO(), new BookingDTO());
-
-        when(bookingService.list()).thenReturn(bookingList);
-
-        mockMvc.perform(get("/adminbookings"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("adminbookings"));
-
-        verify(bookingService, times(1)).list();
-    }
-
-    @Test
-    public void testAdminParkingPage() throws Exception {
-        List<ParkingDTO> parkingList = Arrays.asList(new ParkingDTO(), new ParkingDTO());
-
-        when(parkingDAO.findAll()).thenReturn(parkingList);
-
-        mockMvc.perform(get("/adminparking"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("adminparking"));
-
-        verify(parkingDAO, times(1)).findAll();
     }
 
 

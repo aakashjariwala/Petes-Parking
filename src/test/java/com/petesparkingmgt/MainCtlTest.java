@@ -8,13 +8,13 @@ import com.petesparkingmgt.dto.user.UserDTO;
 import com.petesparkingmgt.form.FavoriteForm;
 import com.petesparkingmgt.service.NotificationService;
 import com.petesparkingmgt.service.ParkingService;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,10 +23,10 @@ import javax.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class MainCtlTest {
 
     @InjectMocks
@@ -49,7 +49,7 @@ public class MainCtlTest {
 
     private UserDTO user;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         user = new UserDTO();
         user.setId(1L);

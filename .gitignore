@@ -32,6 +32,10 @@ build/
 ### VS Code ###
 .vscode/
 
+### Env files ###
+.env*
+!.env.example
+
 ### shipshape ###
 .shipshape/
 .DS_Store
