@@ -135,9 +135,6 @@ public class ParkingPalsCtl {
 
         List<FriendDTO> friends = service.getConfirmedUsersFor(user.getEmail());
         model.addAttribute("friends", friends); // can be empty
-        byte[] imageData = user.getProfilePicture();
-        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
-        model.addAttribute("profilePic", base64Image);
         return "redirect:/parkingpals";
     }
 
@@ -212,9 +209,6 @@ public class ParkingPalsCtl {
 
         List<FriendDTO> friends = service.getConfirmedUsersFor(user.getEmail());
         model.addAttribute("friends", friends); // can be empty
-        byte[] imageData = user.getProfilePicture();
-        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
-        model.addAttribute("profilePic", base64Image);
         return "redirect:/parkingpals";
     }
 
@@ -248,9 +242,6 @@ public class ParkingPalsCtl {
 
         List<FriendDTO> friends = service.getConfirmedUsersFor(user.getEmail());
         model.addAttribute("friends", friends); // can be empty
-        byte[] imageData = user.getProfilePicture();
-        String base64Image = (imageData == null ? "" : Base64.getEncoder().encodeToString(imageData));
-        model.addAttribute("profilePic", base64Image);
         return "redirect:/parkingpals";
     }
 }
